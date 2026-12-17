@@ -3,7 +3,7 @@
 - **Mã đề:** 10
 - **Họ tên:** Phạm Thị Na Na
 - **Lớp:** HN-K25-CNTT1
-- **Link repository:** 
+- **Link repository:** https://github.com/nana22022007-rgb/-HN-K25-CNTT2_CTDL-GT_H01
 - **Hệ điều hành (Windows/macOS):**windows
 - **Phiên bản Python (gõ `python --version`):** python 3.14
 
