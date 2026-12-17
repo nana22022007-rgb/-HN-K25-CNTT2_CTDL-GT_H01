@@ -38,37 +38,58 @@ class LinkedQueue:
 
     def enqueue(self, value):
         """Thêm value vào cuối hàng trong O(1)."""
-        # HOAN_THIEN
         new_node = Node(value)
         if self.head is None:
             self.head = new_node
             self.tail = new_node
-
-        self.tail.next = new_node
-        self.tail = new_node
-        self._size += 1 
+        else:
+            self.tail.next = new_node
+            self.tail = new_node
+        self._size += 1
 
     def dequeue(self):
         """Lấy và trả về giá trị ở đầu hàng trong O(1). Hàng rỗng báo IndexError("hàng đợi rỗng")
         (gọi self.peek() hoặc chép dòng raise trong peek() đều được)."""
-        # HOAN_THIEN
         if self.head is None:
             raise IndexError("hàng đợi rỗng")
         val = self.head.value
         self.head = self.head.next
         if self.head is None:
-            self.tail is None
-
+            self.tail = None
         self._size -= 1
         return val
 
     def size(self):
         """Trả về số phần tử trong hàng, O(1)."""
-        # HOAN_THIEN
         return self._size
 
     def roi_hang(self, value):
-        """PHA 2 (Mục 4.6). Máy có mã bảo hành value rời hàng: bỏ node đầu tiên có giá trị value.
-        Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
+        """Bỏ node đầu tiên có giá trị `value` khỏi hàng đợi.
+        Trả về True nếu tìm thấy và đã xoá, ngược lại trả về False.
+        Cập nhật đúng head, tail, _size trong mọi trường hợp biên.
+        """
+        if self.head is None:
+            return False
+
+        # Trường hợp 1: máy cần rời ở đầu hàng
+        if self.head.value == value:
+            self.head = self.head.next
+            if self.head is None:  # trường hợp máy duy nhất
+                self.tail = None
+            self._size -= 1
+            return True
+
+        # Trường hợp 2: máy ở giữa hoặc cuối hàng
+        prev = self.head
+        curr = self.head.next
+        while curr is not None:
+            if curr.value == value:
+                prev.next = curr.next
+                if curr is self.tail:  # trường hợp máy cuối hàng
+                    self.tail = prev
+                self._size -= 1
+                return True
+            prev = curr
+            curr = curr.next
+
+        return False
